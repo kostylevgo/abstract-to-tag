@@ -39,7 +39,7 @@ if "classifier" not in st.session_state:
             return self.pipeline(features)
 
     st.session_state.classifier = TransformerBasedClassifier(model).to(device)
-    st.session_state.classifier.load_state_dict(torch.load("weights.pt"))
+    st.session_state.classifier.load_state_dict(torch.load("weights.pt", map_location=torch.device(device)))
 
 
 def answer(text):
